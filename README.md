@@ -4,8 +4,6 @@
 
 I designed and implemented this simulated small-enterprise network to connect IT, HR and centralized infrastructure services. I originally developed it for CIS 192 at the University of the Fraser Valley and refined it into a networking portfolio project to demonstrate my practical networking, configuration and troubleshooting skills.
 
-**Author:** Yuvraj Singh
-
 ![Logical network topology](assets/network-topology.png)
 
 ## Project overview
@@ -28,7 +26,7 @@ I designed and implemented this simulated small-enterprise network to connect IT
 | HR | `10.192.0.128/26` | 62 | `10.192.0.129` | `2001:DB8:192:2::/64` |
 | Server Farm | `10.192.0.192/27` | 30 | `10.192.0.193` | `2001:DB8:192:3::/64` |
 
-I used VLSM to allocate different subnet sizes within `10.192.0.0/24`, leaving `10.192.0.224/27` available for future expansion. I assigned static IPv4 addresses to the wired PCs and configured the wireless guest to obtain IPv4 settings from a centralized DHCP server through a router relay, along with automatic IPv6 configuration. I also configured DNS records using dedicated `.test` names for both web-server addresses.
+I used VLSM to allocate different subnet sizes within `10.192.0.0/24`, leaving `10.192.0.224/27` available for future expansion. I assigned static IPv4 and IPv6 addresses to the wired PCs and configured the wireless guest to obtain IPv4 settings from a centralized DHCP server through a router relay, along with automatic IPv6 configuration. I also configured DNS records using dedicated `.test` names for both web-server addresses.
 
 [Full addressing plan](docs/addressing-plan.md) | [Cabling map](data/cabling.csv) | [Device configurations](configs/README.md)
 
@@ -41,11 +39,17 @@ I tested the network in Cisco Packet Tracer on December 3, 2026. I checked inter
 | Router interfaces | All three IPv4 and IPv6 interfaces up/up |
 | IT to HR, IPv4 | 4/4 replies, 0% loss on repeat test |
 | IT to Server Farm, IPv6 | 4/4 replies, 0% loss |
-| Wireless guest | Enterprise-Guest configured; DHCP address 10.192.0.100/25 |
+| Wireless guest | Enterprise-Guest; original DHCP address `10.192.0.100/25`; renewed address `10.192.0.101/25`; portal loaded |
+| DHCP relay and renewal | Verified pool, helper address, release and fresh lease |
+| Routing tables | Three directly connected IPv4 subnets and three IPv6 prefixes |
+| HR to Server Farm | IPv4 and IPv6 pings: 4/4 replies each, 0% loss |
+| Traceroute | IT to HR and Server Farm: both paths reached the destination through R1 |
+| Layer 2 switching | Dynamic MAC entries observed on all three switches |
+| Static endpoint addressing | IT-PC1 and HR-PC1 IPv4/IPv6 settings verified |
 | DNS A and AAAA queries | Both names resolved; 4/4 replies for each ping |
 | HTTP over IPv4 | Custom portal loaded using DNS name |
-| HTTPS over IPv4 and HTTP over IPv6 | Successfully tested; no separate screenshots captured |
-| SSH | Successful authenticated sessions on R1 and IT-SW |
+| HTTPS over IPv4, HTTP and HTTPS over IPv6 | Custom portal loaded using each hostname; screenshots captured |
+| SSH | R1 SSH v2 and SSH-only VTY settings verified; successful authenticated sessions on R1 and IT-SW |
 
 ### Actual Packet Tracer topology
 
@@ -61,11 +65,17 @@ I hosted a customized internal portal on the simulated web server at `10.192.0.2
 
 ![Enterprise portal accessed over HTTP](screenshots/09-http-portal.png)
 
+### DHCP relay and renewal
+
+I verified the centralized DHCP pool, router helper address and wireless lease renewal. The guest obtained `10.192.0.101/25` after releasing its original address.
+
+![DHCP release and renewal](screenshots/22-dhcp-release-renew.png)
+
 ### Remote device administration
 
 ![Authenticated SSH sessions](screenshots/12-ssh-access.png)
 
-For the full evidence set, including the initial ping timeout, SSH retry and wireless configuration, see [test results](docs/test-results.md) and [screenshots](screenshots/README.md).
+I included 29 screenshots covering the original checks and the expanded verification session, including all four web-access combinations, both routing tables, wireless access, DHCP relay and renewal, traceroute, all three switch MAC tables and representative static endpoint settings. See my [test results](docs/test-results.md) and [complete screenshot index](screenshots/README.md).
 
 ## Reproducible configuration audit
 
@@ -84,3 +94,10 @@ The script checks documentation consistency; it does not open or run Packet Trac
 I built this network as an academic simulation, not a production deployment. Guest wireless currently shares the IT LAN without isolation. In a future version, I would like to introduce separate guest segmentation, access control lists, SSH management on the remaining switches and redundancy.
 
 I included the [Packet Tracer simulation](simulation/Multi-LAN-Enterprise-Network.pkt) for hands-on review. Open it with Cisco Packet Tracer 9.0.1 or a compatible version and follow the [reproduction guide](docs/live-verification.md). I use the embedded credentials and SSH keys only for this isolated lab; none of the passwords are reused on real accounts or networks. See my [release and security notes](docs/release-review.md) for the remaining publication checks.
+
+## Author
+
+**Yuvraj Singh**
+
+Bachelor of Computer Information Systems Student  
+University of the Fraser Valley

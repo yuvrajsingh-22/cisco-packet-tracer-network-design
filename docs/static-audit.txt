@@ -12,7 +12,7 @@ PASS | DNS-SERVER: IPv4 prefix, host, IPv6 prefix and gateway align
 PASS | DHCP-SERVER: IPv4 prefix, host, IPv6 prefix and gateway align
 PASS | No duplicate static IPv4 addresses among documented endpoints and infrastructure
 PASS | DHCP pool fits IT subnet and avoids all documented static addresses
-PASS | Saved guest DHCP lease falls within pool
+PASS | Saved and observed renewed guest DHCP leases fall within pool
 PASS | DHCP relay targets the documented DHCP server
 PASS | DHCP gateway and DNS point to documented infrastructure
 PASS | DNS A and AAAA records match web server addresses

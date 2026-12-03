@@ -1,0 +1,10 @@
+# Keep personal credentials and temporary exports out of version control
+.env
+*.pem
+*.key
+*.pka
+*.xml
+*.pkt
+!simulation/Multi-LAN-Enterprise-Network.pkt
+.DS_Store
+__pycache__/

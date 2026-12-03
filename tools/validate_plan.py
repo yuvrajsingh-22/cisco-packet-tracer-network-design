@@ -28,7 +28,7 @@ for e in d['endpoints']:
 check('No duplicate static IPv4 addresses among documented endpoints and infrastructure', len(used)==len(set(used)))
 p=d['dhcp']; lo,hi=ip.ip_address(p['start']),ip.ip_address(p['end']); net=nets['IT']
 check('DHCP pool fits IT subnet and avoids all documented static addresses', lo in net and hi in net and lo<=hi and lo!=net.network_address and hi!=net.broadcast_address and int(hi)-int(lo)+1==p['max_users'] and all(not lo<=a<=hi for a in used))
-check('Saved guest DHCP lease falls within pool', lo<=ip.ip_address(p['saved_guest_lease'])<=hi)
+check('Saved and observed renewed guest DHCP leases fall within pool', all(lo<=ip.ip_address(p[k])<=hi for k in ('saved_guest_lease','observed_renewed_guest_lease')))
 by_name={e['name']:e for e in d['endpoints']}
 check('DHCP relay targets the documented DHCP server', p['relay']==str(ip.ip_interface(by_name['DHCP-SERVER']['ipv4']).ip))
 check('DHCP gateway and DNS point to documented infrastructure', p['gateway']==lan['IT']['gateway'] and p['dns']==str(ip.ip_interface(by_name['DNS-SERVER']['ipv4']).ip))

@@ -6,4 +6,4 @@ Before making my repository public, I need to confirm that my course permits pub
 
 I used three physical router interfaces rather than VLAN trunks. Wireless guests share the IT LAN. I have not implemented or verified production-grade guest isolation, ACLs, redundancy or SSH on HR-SW/SERVER-SW, and I do not claim to have performed a production security assessment. I included selected configuration snippets rather than complete importable configurations.
 
-I documented my original tests and their limitations in [functional verification](test-results.md).
+I documented my original and expanded tests and their limitations in [functional verification](test-results.md).

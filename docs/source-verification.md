@@ -9,4 +9,4 @@ I used AI-assisted tooling to inspect my final saved file offline using the docu
 - Wired links: 11.
 - Device configurations: saved configuration line sequences unchanged on R1, IT-SW, HR-SW and SERVER-SW relative to the original assignment.
 - Final file contains renamed SSID on AP and Guest-Phone, both renamed DNS records and the custom portal HTML.
-- I performed the live tests in Packet Tracer and captured screenshots of the results. The offline reader is not a simulator.
+- I performed the live tests in Packet Tracer and captured screenshots of the results, including additional runtime tests later on December 3, 2026. I retained the earlier saved binary and its SHA-256 digest; the DHCP renewal screenshot documents a later runtime lease, not an updated saved file. The offline reader is not a simulator.

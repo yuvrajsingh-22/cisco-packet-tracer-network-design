@@ -199,7 +199,9 @@
     "dns": "10.192.0.222",
     "max_users": 27,
     "saved_guest_lease": "10.192.0.100",
-    "relay": "10.192.0.220"
+    "relay": "10.192.0.220",
+    "pool_name": "serverPool",
+    "observed_renewed_guest_lease": "10.192.0.101"
   },
   "dns": [
     {
