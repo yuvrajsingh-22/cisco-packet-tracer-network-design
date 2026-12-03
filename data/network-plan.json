@@ -1,0 +1,229 @@
+{
+  "source": "Original saved configuration, cross-checked against updated Packet Tracer file and live evidence (2026-12-03).",
+  "packet_tracer_version": "9.0.1.0858",
+  "device_count": 14,
+  "wired_links": [
+    {
+      "device_a": "R1",
+      "port_a": "GigabitEthernet0/0",
+      "device_b": "IT-SW",
+      "port_b": "GigabitEthernet0/1"
+    },
+    {
+      "device_a": "R1",
+      "port_a": "GigabitEthernet0/1",
+      "device_b": "HR-SW",
+      "port_b": "GigabitEthernet0/1"
+    },
+    {
+      "device_a": "R1",
+      "port_a": "GigabitEthernet0/2",
+      "device_b": "SERVER-SW",
+      "port_b": "GigabitEthernet0/1"
+    },
+    {
+      "device_a": "IT-SW",
+      "port_a": "FastEthernet0/1",
+      "device_b": "IT-PC1",
+      "port_b": "FastEthernet0"
+    },
+    {
+      "device_a": "IT-SW",
+      "port_a": "FastEthernet0/2",
+      "device_b": "IT-PC2",
+      "port_b": "FastEthernet0"
+    },
+    {
+      "device_a": "IT-SW",
+      "port_a": "FastEthernet0/3",
+      "device_b": "AP",
+      "port_b": "Port 0"
+    },
+    {
+      "device_a": "HR-SW",
+      "port_a": "FastEthernet0/1",
+      "device_b": "HR-PC1",
+      "port_b": "FastEthernet0"
+    },
+    {
+      "device_a": "HR-SW",
+      "port_a": "FastEthernet0/2",
+      "device_b": "HR-PC2",
+      "port_b": "FastEthernet0"
+    },
+    {
+      "device_a": "SERVER-SW",
+      "port_a": "FastEthernet0/1",
+      "device_b": "HTTP-SERVER",
+      "port_b": "FastEthernet0"
+    },
+    {
+      "device_a": "SERVER-SW",
+      "port_a": "FastEthernet0/2",
+      "device_b": "DNS-SERVER",
+      "port_b": "FastEthernet0"
+    },
+    {
+      "device_a": "SERVER-SW",
+      "port_a": "FastEthernet0/3",
+      "device_b": "DHCP-SERVER",
+      "port_b": "FastEthernet0"
+    }
+  ],
+  "lans": [
+    {
+      "name": "IT",
+      "network": "10.192.0.0/25",
+      "mask": "255.255.255.128",
+      "gateway": "10.192.0.1",
+      "broadcast": "10.192.0.127",
+      "usable_hosts": 126,
+      "ipv6_prefix": "2001:db8:192:1::/64",
+      "router_ipv6": "2001:DB8:192:1::1/64",
+      "router_interface": "GigabitEthernet0/0",
+      "switch": "IT-SW",
+      "switch_ipv4": "10.192.0.2"
+    },
+    {
+      "name": "HR",
+      "network": "10.192.0.128/26",
+      "mask": "255.255.255.192",
+      "gateway": "10.192.0.129",
+      "broadcast": "10.192.0.191",
+      "usable_hosts": 62,
+      "ipv6_prefix": "2001:db8:192:2::/64",
+      "router_ipv6": "2001:DB8:192:2::1/64",
+      "router_interface": "GigabitEthernet0/1",
+      "switch": "HR-SW",
+      "switch_ipv4": "10.192.0.130"
+    },
+    {
+      "name": "Server Farm",
+      "network": "10.192.0.192/27",
+      "mask": "255.255.255.224",
+      "gateway": "10.192.0.193",
+      "broadcast": "10.192.0.223",
+      "usable_hosts": 30,
+      "ipv6_prefix": "2001:db8:192:3::/64",
+      "router_ipv6": "2001:DB8:192:3::1/64",
+      "router_interface": "GigabitEthernet0/2",
+      "switch": "SERVER-SW",
+      "switch_ipv4": "10.192.0.194"
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "IT-PC1",
+      "lan": "IT",
+      "ipv4": "10.192.0.3/25",
+      "ipv6": "2001:DB8:192:1::2/64",
+      "gateway": "10.192.0.1",
+      "gateway_ipv6": "FE80::1",
+      "dns_ipv4": "10.192.0.222",
+      "dns_ipv6": "2001:DB8:192:3::3",
+      "assignment": "static"
+    },
+    {
+      "name": "IT-PC2",
+      "lan": "IT",
+      "ipv4": "10.192.0.4/25",
+      "ipv6": "2001:DB8:192:1::3/64",
+      "gateway": "10.192.0.1",
+      "gateway_ipv6": "FE80::1",
+      "dns_ipv4": "10.192.0.222",
+      "dns_ipv6": "2001:DB8:192:3::3",
+      "assignment": "static"
+    },
+    {
+      "name": "HR-PC1",
+      "lan": "HR",
+      "ipv4": "10.192.0.131/26",
+      "ipv6": "2001:DB8:192:2::2/64",
+      "gateway": "10.192.0.129",
+      "gateway_ipv6": "FE80::1",
+      "dns_ipv4": "10.192.0.222",
+      "dns_ipv6": "2001:DB8:192:3::3",
+      "assignment": "static"
+    },
+    {
+      "name": "HR-PC2",
+      "lan": "HR",
+      "ipv4": "10.192.0.132/26",
+      "ipv6": "2001:DB8:192:2::3/64",
+      "gateway": "10.192.0.129",
+      "gateway_ipv6": "FE80::1",
+      "dns_ipv4": "10.192.0.222",
+      "dns_ipv6": "2001:DB8:192:3::3",
+      "assignment": "static"
+    },
+    {
+      "name": "HTTP-SERVER",
+      "lan": "Server Farm",
+      "ipv4": "10.192.0.221/27",
+      "ipv6": "2001:DB8:192:3::2/64",
+      "gateway": "10.192.0.193",
+      "gateway_ipv6": "FE80::1",
+      "dns_ipv4": "10.192.0.222",
+      "dns_ipv6": "2001:DB8:192:3::3",
+      "assignment": "static"
+    },
+    {
+      "name": "DNS-SERVER",
+      "lan": "Server Farm",
+      "ipv4": "10.192.0.222/27",
+      "ipv6": "2001:DB8:192:3::3/64",
+      "gateway": "10.192.0.193",
+      "gateway_ipv6": "FE80::1",
+      "dns_ipv4": "10.192.0.222",
+      "dns_ipv6": "2001:DB8:192:3::3",
+      "assignment": "static"
+    },
+    {
+      "name": "DHCP-SERVER",
+      "lan": "Server Farm",
+      "ipv4": "10.192.0.220/27",
+      "ipv6": "2001:DB8:192:3::4/64",
+      "gateway": "10.192.0.193",
+      "gateway_ipv6": "FE80::1",
+      "dns_ipv4": "10.192.0.222",
+      "dns_ipv6": "2001:DB8:192:3::3",
+      "assignment": "static"
+    }
+  ],
+  "dhcp": {
+    "network": "10.192.0.0",
+    "mask": "255.255.255.128",
+    "start": "10.192.0.100",
+    "end": "10.192.0.126",
+    "gateway": "10.192.0.1",
+    "dns": "10.192.0.222",
+    "max_users": 27,
+    "saved_guest_lease": "10.192.0.100",
+    "relay": "10.192.0.220"
+  },
+  "dns": [
+    {
+      "name": "enterprise-ipv4.test",
+      "type": "A",
+      "address": "10.192.0.221"
+    },
+    {
+      "name": "enterprise-ipv6.test",
+      "type": "AAAA",
+      "address": "2001:DB8:192:3::2"
+    }
+  ],
+  "services": {
+    "http_enabled": true,
+    "https_enabled": true,
+    "ssid": "Enterprise-Guest",
+    "ssh_configured": [
+      "R1",
+      "IT-SW"
+    ],
+    "ipv6_routing_configured": true,
+    "wireless_authentication": "WPA2-PSK",
+    "wireless_encryption": "AES",
+    "portal_title": "Enterprise Network Portal"
+  }
+}

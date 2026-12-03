@@ -1,0 +1,12 @@
+device_a,port_a,device_b,port_b
+R1,GigabitEthernet0/0,IT-SW,GigabitEthernet0/1
+R1,GigabitEthernet0/1,HR-SW,GigabitEthernet0/1
+R1,GigabitEthernet0/2,SERVER-SW,GigabitEthernet0/1
+IT-SW,FastEthernet0/1,IT-PC1,FastEthernet0
+IT-SW,FastEthernet0/2,IT-PC2,FastEthernet0
+IT-SW,FastEthernet0/3,AP,Port 0
+HR-SW,FastEthernet0/1,HR-PC1,FastEthernet0
+HR-SW,FastEthernet0/2,HR-PC2,FastEthernet0
+SERVER-SW,FastEthernet0/1,HTTP-SERVER,FastEthernet0
+SERVER-SW,FastEthernet0/2,DNS-SERVER,FastEthernet0
+SERVER-SW,FastEthernet0/3,DHCP-SERVER,FastEthernet0
